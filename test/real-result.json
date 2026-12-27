@@ -1,0 +1,44 @@
+{
+  "status": 200,
+  "elapsedMs": 112411,
+  "payload": {
+    "ok": true,
+    "data": {
+      "is_pet_detected": true,
+      "species": "dog",
+      "primary_breed": "Golden Retriever",
+      "local_name": "Unknown",
+      "coat_type": "Golden",
+      "is_mixed_breed": false,
+      "is_pinoy_breed": false,
+      "confidence": 90,
+      "rarity": "Common",
+      "retake_tip": null,
+      "matches": [
+        {
+          "breed": "Golden Retriever",
+          "confidence": 90
+        }
+      ],
+      "dex_entry": "A Golden Retriever, known for its friendly and loyal nature. It's a popular breed for families and individuals alike.",
+      "stats": {
+        "energy": 9,
+        "friendliness": 9,
+        "grooming": 7,
+        "trainability": 8
+      },
+      "quick_care": [
+        "Regular brushing to remove loose fur and keep the coat shiny and healthy.",
+        "Daily walks to keep the dog physically and mentally stimulated.",
+        "Training sessions to reinforce good behavior and obedience."
+      ],
+      "disclaimer": "AI breed identification is a visual estimate for fun and reference, not a DNA test or veterinary advice."
+    },
+    "meta": {
+      "model": "llava:7b.blob",
+      "ms": 112148,
+      "attempts": 1,
+      "disclaimer": "AI breed identification is a visual estimate for fun and reference, not a DNA test or veterinary advice."
+    }
+  }
+}

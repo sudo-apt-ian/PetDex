@@ -1,0 +1,15 @@
+{
+  "name": "petdex-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PetDex AI — identify a cat or dog from a photo and return a schema-valid Pokédex-style entry using a local vision model.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/run-tests.mjs",
+    "test:api": "node test/api-test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

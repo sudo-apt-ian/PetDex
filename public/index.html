@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetDex — identify your pet</title>
+  <meta name="description" content="Upload a photo of a cat or dog and get a schema-valid breed estimate, care tips and a PetDex-style entry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=10">
+</head>
+<body>
+  <div class="page">
+        <header class="top">
+      <div class="brand">
+        <span class="pokeball" aria-hidden="true"><span class="pokeball-half"></span><span class="pokeball-button"></span></span>
+        <div>
+          <h1>Pet<span>Dex</span></h1>
+          <p class="tagline">Identify the pet · read the dex entry</p>
+        </div>
+      </div>
+      <div id="enginePill" class="pill pill-muted" role="status">checking local vision engine…</div>
+    </header>
+
+    <main class="grid">
+      <section class="panel" aria-labelledby="uploadTitle">
+        <h2 id="uploadTitle" class="step">1. Add a photo</h2>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button"
+             aria-label="Choose or drop a pet photo">
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          <div id="dropEmpty" class="dz-empty">
+            <div class="dz-icon" aria-hidden="true">🐾</div>
+            <p><strong>Drop a photo here</strong></p>
+            <p class="muted small">or click to browse · paste from clipboard</p>
+          </div>
+          <img id="preview" class="preview" alt="Preview of the selected pet photo" hidden>
+        </div>
+
+        <div class="row">
+          <button id="analyzeBtn" class="btn primary" type="button" disabled>Analyze with PetDex</button>
+          <button id="clearBtn" class="btn ghost" type="button" disabled>Clear</button>
+        </div>
+
+        <div class="samples">
+          <span class="muted small">Try a sample:</span>
+          <button class="chip" type="button" data-sample="/samples/dog_golden.jpg">Golden retriever</button>
+          <button class="chip" type="button" data-sample="/samples/cat_ginger.jpg">Ginger cat</button>
+          <button class="chip" type="button" data-sample="/samples/nepet_ui.png">Not a pet</button>
+        </div>
+
+        <p class="hint" id="uploadHint">JPG, PNG, WEBP or GIF · up to 12 MB. Analysis runs on this machine.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="resultTitle">
+        <div class="result-head">
+          <h2 id="resultTitle" class="step">2. The dex entry</h2>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+
+        <div id="empty" class="empty">
+          <div class="empty-icon" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" style="display:block" focusable="false"><circle cx="32" cy="32" r="27" fill="#e02424" stroke="#141414" stroke-width="4"/><path d="M5 32h54v13a27 27 0 0 1-54 0z" fill="#ffffff" stroke="#141414" stroke-width="4"/><rect x="5" y="28" width="54" height="8" fill="#141414"/><circle cx="32" cy="32" r="8" fill="#ffffff" stroke="#141414" stroke-width="4"/></svg></div>
+          <p>No photo yet.</p>
+          <p class="muted small">Your breed estimate, care tips and PetDex-style entry will appear here.</p>
+        </div>
+
+        <div id="result" hidden></div>
+        <div id="error" class="error" hidden role="alert"></div>
+      </section>
+    </main>
+
+    <section class="panel history" aria-labelledby="historyTitle">
+      <div class="history-head">
+        <h3 id="historyTitle">Recent analyses</h3>
+        <button id="clearHistory" class="btn ghost tiny" type="button" hidden>Clear</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="muted small">No analyses yet.</p>
+    </section>
+
+    <details class="panel note">
+      <summary>How PetDex works</summary>
+      <div class="note-body">
+        <h3 id="noteTitle">Prompt check</h3>
+        <ul class="tight">
+          <li>The model is forced to emit JSON via the API's <code>format=json</code>, then a local validator re-checks every field against the schema — types, enums, 0–100 confidence, 1–10 stats, exactly 3 care tips, ≤3 matches.</li>
+          <li>Anything invalid is retried once with the validator's errors fed back to the model. If it still fails, the app shows the error instead of inventing an entry.</li>
+          <li>Filipino breeds are named explicitly (Aspin, Puspin, Aso ng Gubat) with <code>is_pinoy_breed</code> and a coat nickname in <code>coat_type</code>.</li>
+          <li>All model text is inserted with <code>textContent</code>, never <code>innerHTML</code>, so model output can't inject markup.</li>
+        </ul>
+      </div>
+    </details>
+
+    <footer class="foot">
+      <p id="disclaimer"></p>
+      <p class="muted small">PetDex AI · local-first demo · no photo leaves this machine unless you point it at a remote model.</p>
+    </footer>
+  </div>
+
+  <script src="/app.js?v=5" type="module"></script>
+</body>
+</html>
